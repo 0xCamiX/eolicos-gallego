@@ -1,0 +1,34 @@
+---
+import Footer from '@/components/Footer.astro';
+import Navbar from '@/components/Navbar';
+import RevealController from '@/components/RevealController';
+import Clientes from '@/components/sections/Clientes.astro';
+import Contact from '@/components/sections/Contact.astro';
+import EstudioEolico from '@/components/sections/EstudioEolico.astro';
+import Hero from '@/components/sections/Hero';
+import PinturaTermica from '@/components/sections/PinturaTermica.astro';
+import Products from '@/components/sections/Products.astro';
+import ProjectsAccordion from '@/components/sections/ProjectsAccordion.astro';
+import ScrollGallery from '@/components/sections/ScrollGallery';
+import Specs from '@/components/sections/Specs.astro';
+import WhatsAppFab from '@/components/WhatsAppFab.astro';
+import Layout from '@/layouts/Layout.astro';
+---
+
+<Layout>
+  <Navbar client:load />
+  <main>
+    <Hero client:load />
+    <ScrollGallery client:load />
+    <EstudioEolico />
+    <Products />
+    <PinturaTermica />
+    <ProjectsAccordion />
+    <Specs />
+    <Clientes />
+    <Contact />
+  </main>
+  <Footer />
+  <WhatsAppFab />
+  <RevealController client:load />
+</Layout>

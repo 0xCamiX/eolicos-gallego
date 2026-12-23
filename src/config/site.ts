@@ -1,258 +1,191 @@
+/**
+ * Eólicos Gallego — Configuración central del sitio.
+ * Fuente de verdad de catálogo, precios y contacto.
+ * Pensada para escalar a e-commerce: los productos ya tienen id,
+ * precio, specs y assets; un futuro checkout consume este mismo modelo.
+ */
 export const siteConfig = {
   name: 'Eólicos Gallego',
+  tagline: 'Ventilación 100% ecológica, fabricada en Cali',
   description:
-    'Sistemas de ventilación ecológica y soluciones térmicas para industrias y edificaciones en Cali, Colombia',
-  url: 'https://eolicosgallego.com',
-  ogImage: 'og/logo.png',
-  links: {
-    twitter: 'https://twitter.com/eolicosgallego',
-    github: 'https://github.com/eolicosgallego',
-  },
+    'Fabricantes de extractores eólicos y pintura térmica en Cali, Colombia. Ventilación 100% ecológica sin consumo de energía, con 1 año de garantía.',
+  url: 'https://www.eolicosgallego.com',
   contact: {
     phone: '+57 317 752 5559',
     email: 'carlosgallego32@hotmail.es',
     address: 'Cali, Colombia',
     whatsapp: '573177525559',
   },
-  /** Impuesto sobre ventas aplicado en cotizaciones */
   taxRate: 0.19,
-  /**
-   * Catálogo de extractores eólicos.
-   * Fuente de verdad de precios para Precios, Simulador y Cotizador.
-   */
-  extractors: [
+  navigation: [
+    { title: 'Galería', href: '/#galeria' },
+    { title: 'Estudio eólico', href: '/#estudio-eolico' },
+    { title: 'Productos', href: '/#productos' },
+    { title: 'Pintura', href: '/#pintura-termica' },
+    { title: 'Especificaciones', href: '/#especificaciones' },
+    { title: 'Clientes', href: '/#clientes' },
+    { title: 'Cotizador', href: '/cotizador' },
+    { title: 'Contacto', href: '/#contacto' },
+  ],
+  features: [
     {
-      id: 24,
-      size: 24,
-      name: 'Extractor Eólico 24"',
-      planName: 'Hogar (24")',
-      subtitle: 'Para uso residencial',
-      description:
-        'Ideal para hogares, apartamentos y pequeños comercios. Bajo mantenimiento.',
-      price: 830_000,
-      capBase: 8500,
-      coverageM2: 30,
-      warranty: '5 años de garantía',
-      features: [
-        'Fácil instalación',
-        'Bajo mantenimiento',
-        '100% ecológico',
-        'Silencioso',
-      ],
-      showInPricing: true,
-      recommended: false,
+      title: 'Ventilación 100% ecológica',
+      description: 'Cero consumo de energía eléctrica',
     },
     {
-      id: 31,
-      size: 31,
-      name: 'Extractor Eólico 31"',
-      planName: 'Bodegas (31")',
-      subtitle: 'Para uso industrial',
-      description:
-        'Uso estándar para bodegas, casas y áreas medianas. Alta eficiencia a viento bajo.',
-      price: 930_000,
-      capBase: 12_500,
-      coverageM2: 40,
-      warranty: '5 años de garantía',
-      features: [
-        'Alta capacidad de extracción',
-        'Fabricación local',
-        'Materiales resistentes',
-        'Instalación profesional',
-      ],
-      showInPricing: true,
-      recommended: true,
+      title: 'Fabricación local',
+      description: 'Hecho en Cali con materiales resistentes',
     },
     {
-      id: 39,
-      size: 39,
-      name: 'Extractor Eólico 39"',
-      planName: 'Empresarial (39")',
-      subtitle: 'Para grandes volúmenes',
-      description:
-        'Máxima capacidad para galpones, agroindustria y cubiertas de gran escala.',
-      price: 1_450_000,
-      capBase: 18_500,
-      coverageM2: 50,
-      warranty: '5 años de garantía',
-      features: [
-        'Soluciones a medida',
-        'Asesoría personalizada',
-        'Instalación a gran escala',
-        'Soporte prioritario',
-      ],
-      showInPricing: false,
-      recommended: false,
+      title: 'Garantía de 1 año',
+      description: 'Alta durabilidad y confianza',
+    },
+    {
+      title: 'Instalación sencilla',
+      description: 'Rápida instalación en cubiertas',
     },
   ],
-  /** Plan empresarial sin precio fijo (CTA a cotizador) */
-  enterprisePlan: {
-    name: 'Empresarial',
-    subtitle: 'Para proyectos a gran escala',
+} as const;
+
+export interface Extractor {
+  id: number;
+  size: number;
+  name: string;
+  planName: string;
+  subtitle: string;
+  description: string;
+  /** Precio en COP sin IVA */
+  price: number;
+  /** Capacidad base de extracción (m³/h) */
+  capBase: number;
+  /** Cobertura aproximada por unidad (m²) */
+  coverageM2: number;
+  warranty: string;
+  features: string[];
+  recommended: boolean;
+}
+
+export const extractors: Extractor[] = [
+  {
+    id: 24,
+    size: 24,
+    name: 'Extractor Eólico 24"',
+    planName: 'Hogar',
+    subtitle: 'Para uso residencial',
+    description:
+      'Ideal para hogares, apartamentos y pequeños comercios. Bajo mantenimiento.',
+    price: 830_000,
+    capBase: 8_500,
+    coverageM2: 30,
+    warranty: '1 año de garantía',
+    features: [
+      'Fácil instalación',
+      'Bajo mantenimiento',
+      '100% ecológico',
+      'Silencioso',
+    ],
+    recommended: false,
+  },
+  {
+    id: 31,
+    size: 31,
+    name: 'Extractor Eólico 31"',
+    planName: 'Bodegas',
+    subtitle: 'Para uso industrial',
+    description:
+      'Uso estándar para bodegas, casas y áreas medianas. Alta eficiencia a viento bajo.',
+    price: 930_000,
+    capBase: 12_500,
+    coverageM2: 40,
+    warranty: '1 año de garantía',
+    features: [
+      'Alta capacidad de extracción',
+      'Fabricación local',
+      'Materiales resistentes',
+      'Instalación profesional',
+    ],
+    recommended: true,
+  },
+  {
+    id: 39,
+    size: 39,
+    name: 'Extractor Eólico 39"',
+    planName: 'Empresarial',
+    subtitle: 'Para grandes volúmenes',
+    description:
+      'Máxima capacidad para galpones, agroindustria y cubiertas de gran escala.',
+    price: 1_450_000,
+    capBase: 18_500,
+    coverageM2: 50,
+    warranty: '1 año de garantía',
     features: [
       'Soluciones a medida',
       'Asesoría personalizada',
       'Instalación a gran escala',
       'Soporte prioritario',
-      'Ahorro de energía',
     ],
-    url: '/cotizador',
+    recommended: false,
   },
-  paint: {
-    name: 'Pintura térmica para techo',
-    price: 450_000,
-    coverageM2: 50,
-    unitLabel: 'cuñete',
-  },
-  /** Factores térmicos de material de teja (simulador) */
-  roofMaterials: [
-    {
-      label: 'Metálica Simple',
-      value: 'metalica_simple',
-      factor: 1.25,
-    },
-    {
-      label: 'Galvanizada',
-      value: 'galvanizada',
-      factor: 1.2,
-    },
-    {
-      label: 'UPVC',
-      value: 'upvc',
-      factor: 1.15,
-    },
-    {
-      label: 'Fibrocemento',
-      value: 'fibrocemento',
-      factor: 1.1,
-    },
-    {
-      label: 'Termoacústica Sandwich',
-      value: 'sandwich',
-      factor: 0.9,
-    },
-    {
-      label: 'Standing Seam',
-      value: 'standing',
-      factor: 0.95,
-    },
-    {
-      label: 'Barro',
-      value: 'barro',
-      factor: 1.0,
-    },
-    {
-      label: 'Policarbonato',
-      value: 'policarbonato',
-      factor: 1.3,
-    },
-  ],
-  /** Renovaciones de aire por hora según uso (ACH) */
-  spaceUses: [
-    { label: 'Bodega', ach: 8 },
-    { label: 'Taller Industrial', ach: 12 },
-    { label: 'Cocina Industrial', ach: 25 },
-    { label: 'Avícola', ach: 20 },
-    { label: 'Porcícola', ach: 18 },
-    { label: 'Oficina / Comercial', ach: 6 },
-    { label: 'Gimnasio', ach: 15 },
-    { label: 'Invernadero', ach: 30 },
-    { label: 'Galpón / Almacén', ach: 10 },
-  ],
-  navigation: {
-    main: [
-      {
-        title: 'Eólicos',
-        href: '/',
-        description: 'Extractores eólicos ecológicos',
-        isPrimary: true,
-      },
-      {
-        title: 'Extractores Tipo Hongo',
-        href: '/extractores-tipo-hongo',
-        description: 'Extractores de ventilación industrial premium',
-        isPrimary: true,
-      },
-      {
-        title: 'Pintura Térmica',
-        href: '/pintura-termica',
-        description: 'Pintura reflectiva que reduce hasta 20°C',
-        isPrimary: true,
-        isNew: true,
-      },
-      {
-        title: 'Cotizador',
-        href: '/cotizador',
-        description: 'Cotiza extractores eólicos según tu proyecto',
-        isPrimary: true,
-      },
-    ],
-    subNav: {
-      '/': [
-        { title: 'Inicio', href: '/#hero' },
-        { title: 'Precios', href: '/#precios' },
-        { title: 'Instalación', href: '/#tutorial' },
-        { title: 'Clientes', href: '/#testimonials' },
-        { title: 'Contacto', href: '/#contact' },
-      ],
-      '/extractores-tipo-hongo': [
-        { title: 'Descripción', href: '/extractores-tipo-hongo#hero' },
-        {
-          title: 'Características',
-          href: '/extractores-tipo-hongo#caracteristicas',
-        },
-        {
-          title: 'Especificaciones',
-          href: '/extractores-tipo-hongo#especificaciones',
-        },
-      ],
-      '/pintura-termica': [
-        { title: 'Descripción', href: '/pintura-termica#hero' },
-        { title: 'Cómo funciona', href: '/pintura-termica#como-funciona' },
-        { title: 'Beneficios', href: '/pintura-termica#beneficios' },
-        { title: 'Aplicaciones', href: '/pintura-termica#aplicaciones' },
-        {
-          title: 'Especificaciones',
-          href: '/pintura-termica#especificaciones',
-        },
-      ],
-      '/cotizador': [
-        { title: 'Simulador', href: '/cotizador#simulador' },
-        { title: 'Cotización', href: '/cotizador#cotizacion' },
-      ],
-    } as Record<string, { title: string; href: string }[]>,
-  },
+];
+
+export const paint = {
+  id: 'pintura-termica',
+  name: 'Pintura térmica para techo',
+  subtitle: 'Tecnología de microesferas reflectivas',
+  maxReductionC: 30,
+  claim: 'Reduce hasta 30 °C la temperatura de tu techo',
+  description:
+    'Pintura reflectiva de alto desempeño que devuelve la radiación solar antes de que entre a tu recinto. Complemento perfecto del extractor eólico.',
+  /** Precio en COP por cuñete */
+  price: 450_000,
+  coverageM2: 50,
+  unitLabel: 'cuñete',
   features: [
-    {
-      title: 'Ventilación 100% Ecológica',
-      description: 'Sin consumo de energía eléctrica',
-      icon: '🌱',
-    },
-    {
-      title: 'Fabricación Local',
-      description: 'Hecho en Cali con materiales resistentes',
-      icon: '🏭',
-    },
-    {
-      title: 'Garantía de 5 Años',
-      description: 'Alta durabilidad y confianza',
-      icon: '🛡️',
-    },
-    {
-      title: 'Instalación Sencilla',
-      description: 'Rápida instalación en cubiertas',
-      icon: '⚡',
-    },
+    'Reduce hasta 30 °C en cubierta',
+    'Cobertura de 50 m² por cuñete',
+    'Aplicación con rodillo o aspersión',
+    'Prolonga la vida útil del techo',
   ],
 } as const;
 
-export type SiteConfig = typeof siteConfig;
-export type ExtractorConfig = (typeof siteConfig.extractors)[number];
-export type RoofMaterialConfig = (typeof siteConfig.roofMaterials)[number];
-export type SpaceUseConfig = (typeof siteConfig.spaceUses)[number];
+/** Factores térmicos por material de teja (simulador del cotizador). */
+export interface RoofMaterial {
+  label: string;
+  value: string;
+  factor: number;
+}
 
-export function getExtractorById(id: number): ExtractorConfig | undefined {
-  return siteConfig.extractors.find(e => e.id === id);
+export const roofMaterials: RoofMaterial[] = [
+  { label: 'Metálica Simple', value: 'metalica_simple', factor: 1.25 },
+  { label: 'Galvanizada', value: 'galvanizada', factor: 1.2 },
+  { label: 'UPVC', value: 'upvc', factor: 1.15 },
+  { label: 'Fibrocemento', value: 'fibrocemento', factor: 1.1 },
+  { label: 'Termoacústica Sandwich', value: 'sandwich', factor: 0.9 },
+  { label: 'Standing Seam', value: 'standing', factor: 0.95 },
+  { label: 'Barro', value: 'barro', factor: 1.0 },
+  { label: 'Policarbonato', value: 'policarbonato', factor: 1.3 },
+];
+
+/** Renovaciones de aire por hora (ACH) según el uso del espacio. */
+export interface SpaceUse {
+  label: string;
+  ach: number;
+}
+
+export const spaceUses: SpaceUse[] = [
+  { label: 'Bodega', ach: 8 },
+  { label: 'Taller Industrial', ach: 12 },
+  { label: 'Cocina Industrial', ach: 25 },
+  { label: 'Avícola', ach: 20 },
+  { label: 'Porcícola', ach: 18 },
+  { label: 'Oficina / Comercial', ach: 6 },
+  { label: 'Gimnasio', ach: 15 },
+  { label: 'Invernadero', ach: 30 },
+  { label: 'Galpón / Almacén', ach: 10 },
+];
+
+export function getExtractorById(id: number): Extractor | undefined {
+  return extractors.find(e => e.id === id);
 }
 
 export function formatPriceCOP(price: number): string {
@@ -264,10 +197,9 @@ export function formatPriceCOP(price: number): string {
   }).format(price);
 }
 
-export function buildWhatsAppUrl(product: string) {
-  const phone = siteConfig.contact.whatsapp;
+export function buildWhatsAppUrl(product: string): string {
   const message = encodeURIComponent(
     `Hola, estoy interesado en cotizar: ${product}. ¿Me pueden dar más información?`,
   );
-  return `https://wa.me/${phone}?text=${message}`;
+  return `https://wa.me/${siteConfig.contact.whatsapp}?text=${message}`;
 }

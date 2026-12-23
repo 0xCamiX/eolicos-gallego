@@ -1,0 +1,83 @@
+---
+import { ArrowUpRight } from 'lucide-react';
+import WindStudy from '@/components/WindStudy';
+import { buildWhatsAppUrl } from '@/config/site';
+
+const steps = [
+  {
+    title: 'Conocemos tu proyecto',
+    description:
+      'Ubicación, medidas, tipo de cubierta y uso del espacio que quieres ventilar.',
+  },
+  {
+    title: 'Simulamos el viento',
+    description:
+      'Nuestro software propio recrea las condiciones de viento sobre tu cubierta.',
+  },
+  {
+    title: 'Definimos el caso ideal',
+    description:
+      'Qué diámetro, cuántos equipos y en qué puntos instalarlos para una solución eficiente.',
+  },
+];
+---
+
+<section
+  id="estudio-eolico"
+  class="scroll-mt-10 overflow-clip bg-background pt-24 md:pt-28"
+>
+  <div
+    class="mx-auto flex w-full max-w-7xl flex-col gap-5 px-5 md:flex-row md:items-end md:justify-between md:gap-12 md:px-8"
+    data-reveal
+  >
+    <h2 class="display-type max-w-3xl text-4xl text-foreground lg:text-5xl">
+      Antes de elegir, simulamos tu recinto y su comportamiento con extractores
+    </h2>
+    <p class="max-w-sm text-pretty text-muted-foreground leading-relaxed">
+      Hacemos el estudio eólico de tu proyecto con software propio y encontramos
+      la solución más eficiente para tu espacio.
+    </p>
+  </div>
+
+  <div class="mt-6">
+    <WindStudy client:visible />
+  </div>
+
+  <div class="mx-auto w-full max-w-7xl px-5 pt-4 md:px-8">
+    <p class="text-muted-foreground text-sm">
+      Demostración ilustrativa. El estudio se hace con los datos reales de tu
+      proyecto.
+    </p>
+    <ol class="mt-12 grid gap-8 md:grid-cols-3 md:gap-12">
+      {
+        steps.map((step, i) => (
+          <li data-reveal data-reveal-delay={i * 0.1}>
+            <h3 class="font-display font-medium text-foreground text-xl tracking-[-0.03em]">
+              {i + 1}. {step.title}
+            </h3>
+            <p class="mt-2 text-pretty text-muted-foreground leading-relaxed">
+              {step.description}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4" data-reveal>
+      <a
+        href={buildWhatsAppUrl('Estudio eólico para mi proyecto')}
+        target="_blank"
+        rel="noreferrer"
+        class="flex h-13 items-center gap-2 rounded-xl bg-foreground px-6 font-medium text-[15px] text-white transition-colors hover:bg-brand-deeper focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2"
+      >
+        Solicitar estudio eólico
+        <ArrowUpRight className="size-4" />
+      </a>
+      <a
+        href="#productos"
+        class="py-2 font-medium text-[15px] text-foreground underline underline-offset-4"
+      >
+        Ver los extractores
+      </a>
+    </div>
+  </div>
+</section>

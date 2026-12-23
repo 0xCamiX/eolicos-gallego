@@ -1,12 +1,6 @@
-'use client';
-
 import { Menu } from 'lucide-react';
-import Image from 'next/image';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import MaxWidthWrapper from '@/components/MaxWidthWrapper';
-import { Badge } from '@/components/ui/badge';
-import { Button, buttonVariants } from '@/components/ui/button';
+import { useEffect, useState } from 'react';
+import { Button } from '@/components/ui/button';
 import {
   Sheet,
   SheetContent,
@@ -14,157 +8,159 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
-import { siteConfig } from '@/config/site';
+import { buildWhatsAppUrl, siteConfig } from '@/config/site';
+import { cn } from '@/lib/utils';
 
-function getActiveProduct(pathname: string): string {
-  if (pathname.startsWith('/extractores-tipo-hongo'))
-    return '/extractores-tipo-hongo';
-  if (pathname.startsWith('/pintura-termica')) return '/pintura-termica';
-  if (pathname.startsWith('/cotizador')) return '/cotizador';
-  return '/';
-}
+type Tone = 'dark' | 'light';
+
+/** Línea vertical (px) donde se lee el fondo que queda detrás de la píldora. */
+const NAV_CENTER_Y = 44;
 
 export default function Navbar() {
-  const pathname = usePathname();
-  const activeProduct = getActiveProduct(pathname);
-  const subNavItems = siteConfig.navigation.subNav[activeProduct] ?? [];
+  // Ambas páginas abren sobre un fondo oscuro.
+  const [tone, setTone] = useState<Tone>('dark');
+  const [open, setOpen] = useState(false);
+  const onDark = tone === 'dark';
+
+  useEffect(() => {
+    const darkAreas = document.querySelectorAll('[data-nav-dark]');
+    const updateTone = () => {
+      const isOverDark = [...darkAreas].some(area => {
+        const { top, bottom } = area.getBoundingClientRect();
+        return top <= NAV_CENTER_Y && bottom >= NAV_CENTER_Y;
+      });
+      setTone(isOverDark ? 'dark' : 'light');
+    };
+    updateTone();
+    window.addEventListener('scroll', updateTone, { passive: true });
+    window.addEventListener('resize', updateTone);
+    return () => {
+      window.removeEventListener('scroll', updateTone);
+      window.removeEventListener('resize', updateTone);
+    };
+  }, []);
 
   return (
-    <header className="sticky top-0 z-[100] w-full bg-white shadow-sm">
-      {/* Level 1: Main navigation */}
-      <div className="border-b border-border">
-        <MaxWidthWrapper>
-          <div className="flex h-12 items-center justify-between">
-            <Link
-              href="/"
-              className="flex items-center gap-2 text-sm font-semibold text-foreground"
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 md:px-4">
+      <nav
+        data-tone={tone}
+        className={cn(
+          'liquid-glass pointer-events-auto mx-auto mt-3 flex h-12 w-full max-w-[1000px] items-center justify-between rounded-2xl pr-1.5 pl-3 transition-colors duration-300 md:mt-5',
+          onDark ? 'text-white' : 'text-foreground',
+        )}
+      >
+        <a href="/#inicio" className="flex items-center gap-2">
+          <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-white/90 ring-1 ring-white/40">
+            <img
+              src="/logo.png"
+              alt=""
+              width={22}
+              height={22}
+              loading="eager"
+            />
+          </span>
+          <span className="font-semibold text-sm tracking-tight">
+            Eólicos Gallego
+          </span>
+        </a>
+
+        <ul className="hidden items-center lg:flex">
+          {siteConfig.navigation.map(item => (
+            <li key={item.href}>
+              <a
+                href={item.href}
+                className={cn(
+                  'rounded-xl px-3 py-1.5 font-medium text-[13px] transition-colors duration-200',
+                  onDark
+                    ? 'text-white/85 hover:bg-white/15 hover:text-white'
+                    : 'text-foreground/80 hover:bg-black/5 hover:text-foreground',
+                )}
+              >
+                {item.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex items-center gap-1.5">
+          <Button
+            asChild
+            size="sm"
+            className={cn(
+              'hidden rounded-xl font-semibold text-[13px] shadow-none transition-colors duration-300 md:inline-flex',
+              onDark
+                ? 'bg-white text-foreground hover:bg-white/85'
+                : 'bg-foreground text-white hover:bg-foreground/85',
+            )}
+          >
+            <a
+              href={buildWhatsAppUrl('Extractor Eólico')}
+              target="_blank"
+              rel="noreferrer"
             >
-              <Image
-                src="/logo.png"
-                width={32}
-                height={20}
-                alt={siteConfig.name}
-              />
-              <span>{siteConfig.name}</span>
-            </Link>
+              Cotizar ahora
+            </a>
+          </Button>
 
-            {/* Desktop nav */}
-            <nav className="hidden items-center gap-1 md:flex">
-              {siteConfig.navigation.main.map(item => {
-                const isActive = activeProduct === item.href;
-                const isNew = 'isNew' in item && item.isNew;
-
-                return (
-                  <Link
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="Abrir menú"
+                className={cn(
+                  'size-9 rounded-xl lg:hidden',
+                  onDark
+                    ? 'hover:bg-white/15 hover:text-white'
+                    : 'hover:bg-black/5',
+                )}
+              >
+                <Menu className="size-4.5" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent
+              side="right"
+              className="w-80 border-l-0 bg-white/80 backdrop-blur-2xl backdrop-saturate-150"
+              style={{
+                borderLeft: '0.5px solid rgba(255,255,255,0.5)',
+              }}
+            >
+              <SheetHeader>
+                <SheetTitle className="flex items-center gap-2.5">
+                  <span className="grid size-8 place-items-center rounded-xl bg-white/60 ring-1 ring-black/5">
+                    <img src="/logo.png" alt="" width={22} height={22} />
+                  </span>
+                  Eólicos Gallego
+                </SheetTitle>
+              </SheetHeader>
+              <nav className="flex flex-col gap-0.5 px-4">
+                {siteConfig.navigation.map(item => (
+                  <a
                     key={item.href}
                     href={item.href}
-                    className={`relative inline-flex items-center px-3 py-1 text-[13px] font-medium transition-colors ${
-                      isActive
-                        ? 'text-foreground'
-                        : 'text-muted-foreground hover:text-foreground'
-                    }`}
+                    onClick={() => setOpen(false)}
+                    className="rounded-xl px-3 py-2.5 font-medium text-[15px] text-foreground/80 transition-colors hover:bg-white/50 hover:text-foreground"
                   >
                     {item.title}
-                    {isNew && (
-                      <Badge className="ml-1.5 px-1 py-0 text-[9px] leading-tight">
-                        NEW
-                      </Badge>
-                    )}
-                  </Link>
-                );
-              })}
-            </nav>
-
-            {/* Mobile hamburger */}
-            <div className="md:hidden">
-              <Sheet>
-                <SheetTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-8 w-8"
-                    aria-label="Abrir menú"
-                  >
-                    <Menu className="h-4 w-4" />
-                  </Button>
-                </SheetTrigger>
-                <SheetContent side="right" className="w-64">
-                  <SheetHeader>
-                    <SheetTitle className="text-left text-sm">
-                      {siteConfig.name}
-                    </SheetTitle>
-                  </SheetHeader>
-                  <nav className="mt-4 flex flex-col gap-0.5">
-                    {siteConfig.navigation.main.map(item => {
-                      const isActive = activeProduct === item.href;
-                      const isNew = 'isNew' in item && item.isNew;
-                      return (
-                        <Link
-                          key={item.href}
-                          href={item.href}
-                          className={`${buttonVariants({
-                            size: 'sm',
-                            variant: isActive ? 'secondary' : 'ghost',
-                            className: 'w-full justify-start',
-                          })} text-[13px] font-medium`}
-                        >
-                          {item.title}
-                          {isNew && (
-                            <Badge className="ml-1.5 px-1 py-0 text-[9px]">
-                              NEW
-                            </Badge>
-                          )}
-                        </Link>
-                      );
-                    })}
-
-                    {subNavItems.length > 0 && (
-                      <>
-                        <div className="my-2 border-t border-border" />
-                        <p className="px-3 pb-1 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">
-                          Secciones
-                        </p>
-                        {subNavItems.map(sub => (
-                          <Link
-                            key={sub.href}
-                            href={sub.href}
-                            className={`${buttonVariants({
-                              size: 'sm',
-                              variant: 'ghost',
-                              className: 'w-full justify-start',
-                            })} text-[13px] font-normal text-muted-foreground`}
-                          >
-                            {sub.title}
-                          </Link>
-                        ))}
-                      </>
-                    )}
-                  </nav>
-                </SheetContent>
-              </Sheet>
-            </div>
-          </div>
-        </MaxWidthWrapper>
-      </div>
-
-      {/* Level 2: Product sub-navigation */}
-      {subNavItems.length > 0 && (
-        <div className="border-b border-border bg-white/90 backdrop-blur-sm">
-          <MaxWidthWrapper>
-            <nav className="hidden items-center gap-0.5 overflow-x-auto md:flex">
-              {subNavItems.map(sub => (
-                <Link
-                  key={sub.href}
-                  href={sub.href}
-                  className="inline-flex items-center px-3 py-1.5 text-[12px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+                  </a>
+                ))}
+                <Button
+                  asChild
+                  className="mt-4 rounded-xl bg-brand font-semibold text-white hover:bg-brand-deep"
                 >
-                  {sub.title}
-                </Link>
-              ))}
-            </nav>
-          </MaxWidthWrapper>
+                  <a
+                    href={buildWhatsAppUrl('Extractor Eólico')}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Cotizar por WhatsApp
+                  </a>
+                </Button>
+              </nav>
+            </SheetContent>
+          </Sheet>
         </div>
-      )}
+      </nav>
     </header>
   );
 }

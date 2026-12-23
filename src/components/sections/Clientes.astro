@@ -1,0 +1,43 @@
+---
+import ClientCases from '@/components/ClientCases';
+import { clientBrands } from '@/data/client-cases';
+---
+
+<section id="clientes" class="scroll-mt-16 bg-background py-24 md:py-32">
+  <div class="mx-auto w-full max-w-7xl px-3 md:px-6">
+    <div
+      class="flex flex-col gap-5 px-2 md:flex-row md:items-end md:justify-between md:gap-12"
+      data-reveal
+    >
+      <h2 class="display-type max-w-2xl text-4xl text-foreground md:text-6xl">
+        Techos que ya respiran mejor
+      </h2>
+      <p class="max-w-sm text-pretty text-muted-foreground leading-relaxed">
+        10 años instalando a nivel nacional en hogares, bodegas y empresas. Estas
+        marcas ya confían en nosotros.
+      </p>
+    </div>
+
+    <ul
+      class="mt-10 grid grid-cols-3 items-center gap-x-6 gap-y-8 px-2 md:mt-14 md:grid-cols-6 md:gap-x-10"
+      data-reveal
+    >
+      {
+        clientBrands.map(brand => (
+          <li class="flex justify-center bg-background">
+            <img
+              src={brand.src}
+              alt={brand.name}
+              loading="lazy"
+              class="h-16 w-full object-contain mix-blend-multiply grayscale transition-[filter] duration-300 hover:grayscale-0 md:h-24"
+            />
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="mt-10 md:mt-14" data-reveal>
+      <ClientCases client:visible />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,103 @@
+---
+import Stats from '@/components/sections/Stats';
+import { extractors, formatPriceCOP } from '@/config/site';
+
+const rows = [
+  {
+    label: 'Diámetro',
+    values: extractors.map(e => `${e.size}"`),
+  },
+  {
+    label: 'Uso recomendado',
+    values: extractors.map(e => e.subtitle.replace('Para ', '')),
+  },
+  {
+    label: 'Cobertura aproximada',
+    values: extractors.map(e => `${e.coverageM2} m²`),
+  },
+  {
+    label: 'Capacidad de extracción',
+    values: extractors.map(
+      e => `${new Intl.NumberFormat('es-CO').format(e.capBase)} m³/h`,
+    ),
+  },
+  {
+    label: 'Garantía',
+    values: extractors.map(() => '1 año'),
+  },
+  {
+    label: 'Precio (COP + IVA)',
+    values: extractors.map(e => formatPriceCOP(e.price)),
+  },
+];
+---
+
+<section
+  id="especificaciones"
+  data-nav-dark
+  class="scroll-mt-16 bg-brand-ink py-24 text-white md:py-32"
+>
+  <div class="mx-auto w-full max-w-6xl px-4 md:px-6">
+    <div class="max-w-2xl" data-reveal>
+      <p class="font-semibold text-brand-glow text-sm uppercase tracking-widest">
+        Especificaciones
+      </p>
+      <h2 class="display-type mt-3 text-4xl md:text-5xl">
+        Ingeniería simple, resultados medibles
+      </h2>
+      <p class="mt-4 text-white/60 leading-relaxed">
+        El extractor gira con la brisa y la diferencia de temperatura: extrae el
+        aire caliente del recinto sin motores, sin cableado y sin costos de
+        operación.
+      </p>
+    </div>
+
+    <div class="mt-16" data-reveal>
+      <Stats client:visible />
+    </div>
+
+    <div
+      class="mt-16 overflow-x-auto rounded-3xl border border-white/10 bg-white/[0.03]"
+      data-reveal
+    >
+      <table class="w-full min-w-[640px] text-left text-sm">
+        <thead>
+          <tr class="border-white/10 border-b">
+            <th class="px-6 py-5 font-medium text-white/50">Modelo</th>
+            {
+              extractors.map(product => (
+                <th class="px-6 py-5">
+                  <span class="font-extrabold text-lg text-white tracking-tight">
+                    {product.size}"
+                  </span>
+                  <span class="ml-2 font-medium text-white/50">
+                    {product.planName}
+                  </span>
+                </th>
+              ))
+            }
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map(row => (
+              <tr class="border-white/5 border-b last:border-0">
+                <td class="px-6 py-4 font-medium text-white/50">{row.label}</td>
+                {row.values.map(value => (
+                  <td class="px-6 py-4 font-medium text-white/90 tabular-nums">
+                    {value}
+                  </td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <p class="mt-6 text-sm text-white/40" data-reveal>
+      Fabricados en aluminio con rodamientos sellados. La capacidad real varía
+      según viento, altura de instalación y diferencia térmica del recinto.
+    </p>
+  </div>
+</section>

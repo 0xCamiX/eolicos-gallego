@@ -1,0 +1,257 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/*
+ * Eólicos Gallego — Design tokens
+ * Identidad: verde esmeralda + negro + blanco (logo turbina).
+ * Portado del sitio v1 y extendido para el rediseño v2.
+ */
+:root {
+  --background: #f1f1f1;
+  --foreground: #232323;
+  --card: #e9eceb;
+  --card-foreground: #232323;
+  --popover: #f1f1f1;
+  --popover-foreground: #232323;
+  --primary: oklch(0.596 0.1274 163.2254);
+  --primary-foreground: #f1f1f1;
+  --secondary: #e6e9e8;
+  --secondary-foreground: #232323;
+  --muted: #e4e7e6;
+  --muted-foreground: oklch(0.49 0.012 163);
+  --accent: oklch(0.9624 0.0434 156.7426);
+  --accent-foreground: oklch(0.4318 0.0865 166.9128);
+  --destructive: oklch(0.6368 0.2078 25.3313);
+  --destructive-foreground: #f1f1f1;
+  --border: #d8dcda;
+  --input: #cfd4d2;
+  --ring: oklch(0.596 0.1274 163.2254);
+  --radius: 0.625rem;
+
+  /* Tokens propios de marca (hero oscuro, acentos profundos) */
+  --brand: oklch(0.596 0.1274 163.2254);
+  --brand-deep: oklch(0.3281 0.0684 163.2);
+  --brand-deeper: oklch(0.2419 0.0442 163.5);
+  --brand-ink: #232323;
+  --brand-glow: oklch(0.8052 0.1521 160.5);
+  --brand-sand: oklch(0.9427 0.0192 86.6);
+
+  --font-sans: 'Inter Variable', Inter, system-ui, sans-serif;
+  --tracking-normal: -0.01em;
+}
+
+@theme inline {
+  --color-black: #232323;
+  --color-white: #f1f1f1;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-deeper: var(--brand-deeper);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-glow: var(--brand-glow);
+  --color-brand-sand: var(--brand-sand);
+
+  --font-sans: 'Inter Variable', Inter, system-ui, sans-serif;
+  --font-display: 'Sora Variable', 'Inter Variable', system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) * 0.75);
+  --radius-md: calc(var(--radius) * 0.875);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2.2);
+
+  --tracking-tighter: calc(var(--tracking-normal) - 0.05em);
+  --tracking-tight: calc(var(--tracking-normal) - 0.025em);
+  --tracking-normal: var(--tracking-normal);
+  --tracking-wide: calc(var(--tracking-normal) + 0.035em);
+  --tracking-widest: calc(var(--tracking-normal) + 0.12em);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    letter-spacing: var(--tracking-normal);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--brand);
+    color: #f1f1f1;
+  }
+}
+
+@layer utilities {
+  /* Titulares display: Sora regular apretada, igual que el hero */
+  .display-type {
+    @apply font-display;
+    font-weight: 400;
+    letter-spacing: -0.05em;
+    word-spacing: 0.08em;
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+
+  /* Texto gigante de fondo (watermark estilo referencia) */
+  .watermark-type {
+    @apply font-display;
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 0.82;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .text-stroke-brand {
+    -webkit-text-stroke: 1px
+      color-mix(in oklab, var(--brand-glow) 35%, transparent);
+    color: transparent;
+  }
+
+  /* Barrido de brillo para CTAs principales (estilo ShinyText) */
+  .shine-sweep {
+    position: relative;
+    overflow: hidden;
+  }
+  .shine-sweep::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 35%,
+      rgb(255 255 255 / 0.35) 50%,
+      transparent 65%
+    );
+    transform: translateX(-130%);
+    animation: shine-sweep 3.4s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  /* Respaldo estático de WindGradient (sin WebGL o antes de hidratar) */
+  .hero-wind {
+    background: linear-gradient(
+      to bottom,
+      #232323 12%,
+      #1b2f27 36%,
+      #0b4d36 60%,
+      #058558 82%,
+      #3fb285 91%,
+      #b9e2d0 97%,
+      #f1f1f1 100%
+    );
+  }
+
+  .lineup-stage {
+    background: linear-gradient(
+      to bottom,
+      #232323,
+      #1b2f27 28%,
+      #0b4d36 62%,
+      #057a51
+    );
+  }
+
+  /* Liquid Glass: cristal flotante, con un tono para fondos claros y otro
+     para oscuros (data-tone) */
+  .liquid-glass {
+    background: linear-gradient(
+      145deg,
+      rgb(255 255 255 / 0.6),
+      rgb(255 255 255 / 0.28) 50%,
+      rgb(255 255 255 / 0.45)
+    );
+    backdrop-filter: blur(22px) saturate(1.8);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.8),
+      inset 0 0 0 0.5px rgb(255 255 255 / 0.5),
+      0 0 0 0.5px rgb(35 35 35 / 0.1),
+      0 8px 28px rgb(35 35 35 / 0.12);
+  }
+  .liquid-glass[data-tone='dark'] {
+    background: linear-gradient(
+      145deg,
+      rgb(255 255 255 / 0.2),
+      rgb(255 255 255 / 0.07) 50%,
+      rgb(255 255 255 / 0.14)
+    );
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.35),
+      inset 0 0 0 0.5px rgb(255 255 255 / 0.22),
+      0 8px 28px rgb(0 0 0 / 0.22);
+  }
+
+  /* Tarjeta con foco radial que sigue el cursor (estilo SpotlightCard) */
+  .spotlight-card {
+    position: relative;
+  }
+  .spotlight-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      280px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      color-mix(in oklab, var(--brand) 12%, transparent),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+}
+
+@keyframes shine-sweep {
+  0%,
+  55% {
+    transform: translateX(-130%);
+  }
+  90%,
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+/* Respeto a usuarios con movimiento reducido: GSAP lo gestiona,
+   esto cubre las transiciones CSS propias. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

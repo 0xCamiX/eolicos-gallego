@@ -1,0 +1,38 @@
+---
+import CotizadorWizard from '@/components/cotizador/CotizadorWizard';
+import Footer from '@/components/Footer.astro';
+import Navbar from '@/components/Navbar';
+import WhatsAppFab from '@/components/WhatsAppFab.astro';
+import Layout from '@/layouts/Layout.astro';
+---
+
+<Layout
+  title="Cotizador de Extractores Eólicos | Eólicos Gallego"
+  description="Simula cuántos extractores eólicos necesita tu espacio según volumen, uso y viento, y genera tu cotización con precios oficiales e IVA. Envío por WhatsApp."
+>
+  <Navbar client:load />
+  <main>
+    <section data-nav-dark class="bg-brand-ink pt-28 pb-14 text-white md:pt-32 md:pb-16">
+      <div class="mx-auto w-full max-w-6xl px-4 md:px-6">
+        <p class="font-semibold text-brand-glow text-sm uppercase tracking-widest">
+          Cotizador
+        </p>
+        <h1 class="display-type mt-3 max-w-2xl text-4xl md:text-5xl">
+          Dimensiona tu proyecto en minutos
+        </h1>
+        <p class="mt-4 max-w-xl text-white/65 leading-relaxed">
+          Tres pasos: cuéntanos cómo es tu espacio, ajusta las condiciones y
+          recibe la cantidad de equipos recomendada con su precio oficial.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-background py-10 md:py-14">
+      <div class="mx-auto w-full max-w-6xl px-4 md:px-6">
+        <CotizadorWizard client:load />
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <WhatsAppFab />
+</Layout>
