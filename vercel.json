@@ -8,7 +8,12 @@
     {
       "source": "/pintura-termica",
       "destination": "/#pintura-termica",
-      "permanent": false
+      "permanent": true
+    },
+    {
+      "source": "/extractores-tipo-hongo",
+      "destination": "/#productos",
+      "permanent": true
     }
   ]
 }
